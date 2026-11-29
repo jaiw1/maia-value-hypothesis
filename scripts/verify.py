@@ -142,6 +142,21 @@ for txt in [eur(B["capacity_value_eur"]), eur(B["running_cost_eur"]), eur(B["net
             f"{P['clusters_needed_half_effect']} teams per arm", f"{B['breakeven_resolved_per_active_week']:.2f}",
             "Synthetic assumptions.", "€0k in the base case", "16 METRO countries"]:
     on_page(txt)
+# headline claims and caveats
+if not (B["net_capacity_value_eur"] > 0 and M["sim"]["net_p10"] > 0):
+    fails.append("headline 'worth more than it costs' not supported by base case and P10")
+for txt in [f"{B['active_users']:,.0f} users", f"{B['resolved']:,.0f} answered questions/yr", f"{B['capacity_hours']:,.0f} h freed",
+            "Cash stays €0", "not METRO policy", "not METRO data, no measured outcomes", "stories.metroag.de"]:
+    on_page(txt)
+# bridge geometry: running-cost bar must span exactly capacity value -> net value
+svg = re.search(r'<svg[^>]*class="bridge".*?</svg>', page_raw, re.S).group(0)
+rects = re.findall(r'<rect x="[\d.]+" y="([\d.]+)" width="[\d.]+" height="([\d.]+)" class="(cap|cost|net|cash)"', svg)
+geo = {k: (float(y), float(h)) for y, h, k in rects}
+base_y = geo["cap"][0] + geo["cap"][1]
+scale = geo["cap"][1] / B["capacity_value_eur"]
+close("bridge cost bar", geo["cost"][1] / scale, B["running_cost_eur"], 0.01)
+close("bridge net bar", geo["net"][1] / scale, B["net_capacity_value_eur"], 0.01)
+close("bridge net baseline", geo["net"][0] + geo["net"][1], base_y, 0.001)
 n_synth = page_raw.count('class="s"')
 if n_synth < 30:
     fails.append(f"only {n_synth} synthetic markers")

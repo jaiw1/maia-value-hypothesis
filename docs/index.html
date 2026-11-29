@@ -4,194 +4,246 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EDGE MAiA value hypothesis · work sample</title>
-<meta name="description" content="A one-page value hypothesis for an internal AI knowledge assistant, using METRO's public EDGE MAiA article. All figures are synthetic assumptions.">
+<meta name="description" content="A value hypothesis for an internal AI knowledge assistant, using METRO's public EDGE MAiA article. All figures are synthetic assumptions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Code+Pro:wght@400;500&display=swap">
 <style>
-/* Direction: a finance-review one-pager. Navy ink on paper. Amber dotted underline marks every synthetic figure. */
+/* Direction: a finance-review page that opens on the value bridge. Navy = time, amber = money and synthetic markers. */
 :root{
-  --desk:#eceae4; --paper:#fffefb; --ink:#14213d; --ink-2:#56607a; --rule:#d9d6cc; --amber:#b7791f; --amber-bg:#fbf3e4; --neg:#a3261b;
+  --desk:#eceae4; --paper:#fffefb; --ink:#14213d; --ink-2:#56607a; --rule:#dcd9cf; --amber:#b7791f; --amber-bg:#fbf3e4; --neg:#a3261b; --navy-2:#8d9bb8;
   --sans:"Source Sans 3",-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:"Source Code Pro",ui-monospace,Menlo,Consolas,monospace;
   color-scheme:light;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--desk);color:var(--ink);font:13.5px/1.45 var(--sans)}
-.page{background:var(--paper);max-width:74rem;margin:1rem auto;padding:1.5rem 1.8rem 1.2rem}
-header{display:grid;grid-template-columns:1fr;gap:.6rem;border-bottom:2px solid var(--ink);padding-bottom:.7rem}
-@media(min-width:900px){header{grid-template-columns:1.6fr 1fr;align-items:end}}
-h1{font-size:1.6rem;line-height:1.15;margin:0;font-weight:700}
-.by{color:var(--ink-2);margin-top:.25rem}
-.notice{background:var(--amber-bg);border-left:3px solid var(--amber);padding:.5rem .7rem;font-size:.84rem}
-.notice b{color:var(--amber)}
+body{margin:0;background:var(--desk);color:var(--ink);font:15.5px/1.5 var(--sans)}
+.page{background:var(--paper);max-width:68rem;margin:0 auto;padding:1rem 2rem 2rem}
+.label{font-family:var(--mono);font-size:.72rem;color:var(--amber);margin:0;padding:.25rem 0 .9rem}
+.label span{color:var(--ink-2)}
 .s{text-decoration:underline dotted var(--amber);text-decoration-thickness:1.5px;text-underline-offset:3px}
-h2{font-size:.98rem;margin:0 0 .35rem;font-weight:700;border-top:1px solid var(--ink);padding-top:.4rem}
-.no{font-family:var(--mono);font-size:.74rem;color:var(--ink-2);margin-right:.35rem}
-p{margin:.3rem 0 0}
-ul,ol{margin:.3rem 0 0;padding-left:1.1rem} li{margin:.15rem 0}
-.cols{display:grid;grid-template-columns:1fr;gap:1rem 1.6rem;margin-top:1rem}
-@media(min-width:900px){.c2{grid-template-columns:1fr 1fr} .c3{grid-template-columns:1fr 1fr 1fr} .c21{grid-template-columns:1.7fr 1fr}}
-.hyp{font-size:1.02rem;line-height:1.45}
-.small{font-size:.8rem;color:var(--ink-2)}
+.hero{display:grid;gap:1.2rem 3rem;grid-template-columns:1fr;grid-template-areas:"head" "fig" "next"}
+@media(min-width:880px){.hero{grid-template-columns:5fr 6fr;grid-template-areas:"head fig" "next fig";align-items:start}}
+.head{grid-area:head} .fig{grid-area:fig;margin:0} .next{grid-area:next}
+.kick{font-family:var(--mono);font-size:.76rem;color:var(--ink-2)}
+h1{font-size:2.2rem;line-height:1.1;margin:.3rem 0 .6rem;font-weight:700;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--amber)}
+.prob{font-size:1.05rem;color:var(--ink-2);margin:0;max-width:34ch}
+.chain{font-family:var(--mono);font-size:.82rem;margin:0 0 .3rem;color:var(--ink)}
+.chain b{font-weight:500} .chain i{font-style:normal;color:var(--ink-2)}
+.bridge{width:100%;height:auto;display:block;max-width:540px;font-family:var(--sans)}
+.bridge .base{stroke:var(--ink);stroke-width:1.5}
+.bridge .cap{fill:var(--navy-2)} .bridge .cost{fill:var(--neg);opacity:.85} .bridge .net{fill:var(--ink)}
+.bridge .cash{fill:var(--amber)} .bridge .link{stroke:var(--ink-2);stroke-dasharray:3 3}
+.bridge .whisk{stroke:var(--amber);stroke-width:2}
+.bridge .div{stroke:var(--rule);stroke-width:1.5}
+.bridge .v{font-size:15px;font-weight:700;fill:var(--ink)} .bridge .v.neg{fill:var(--neg)} .bridge .cashv{fill:var(--amber);font-size:17px}
+.bridge .l{font-size:13.5px;fill:var(--ink)} .bridge .sub{font-size:12px;fill:var(--amber);font-weight:600} .bridge .v.inv{fill:#fff}
+.bridge .tag{font-family:var(--mono);font-size:12px;fill:var(--ink-2)}
+.figcap{font-size:.8rem;color:var(--ink-2);margin:.3rem 0 0}
+.next{border-left:4px solid var(--amber);padding:.1rem 0 .1rem 1rem}
+.next h2{font-family:var(--mono);font-size:.76rem;font-weight:500;color:var(--ink-2);margin:0 0 .3rem}
+.next p{margin:.3rem 0 0;font-size:1.02rem;line-height:1.4}
+.more{margin-top:2.2rem}
+.more>h2{font-family:var(--mono);font-size:.76rem;font-weight:500;color:var(--ink-2);margin:0 0 .4rem}
+details{border-top:1px solid var(--rule)} details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;padding:.85rem 0;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);color:var(--ink-2)}
+details[open] summary::after{content:"−"}
+summary small{font-weight:400;color:var(--ink-2);margin-left:.5rem}
+summary:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.in{padding:0 0 1.2rem}
+.in p{margin:.4rem 0 0}
+ul,ol{margin:.4rem 0 0;padding-left:1.15rem} li{margin:.2rem 0}
 table{border-collapse:collapse;width:100%}
-th,td{text-align:left;vertical-align:top;padding:.3rem .4rem;border-bottom:1px solid var(--rule)}
+th,td{text-align:left;vertical-align:top;padding:.35rem .45rem;border-bottom:1px solid var(--rule);font-size:.9rem}
 thead th{font-size:.72rem;font-weight:600;color:var(--ink-2);border-bottom:1.5px solid var(--ink);white-space:nowrap}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.kpi td:first-child{font-weight:600;white-space:nowrap}
-.role{font-family:var(--mono);font-size:.7rem;color:var(--ink-2)}
-.wf td{padding:.22rem .4rem}
-.wf .calc{font-family:var(--mono);font-size:.74rem;color:var(--ink-2)}
+.kpi td:first-child{font-weight:600;min-width:9rem} .kpi td{min-width:9rem}
+.role{font-family:var(--mono);font-size:.72rem;color:var(--ink-2)}
+.wf .calc{font-family:var(--mono);font-size:.76rem;color:var(--ink-2)}
 .wf tr.sum td{border-top:1.5px solid var(--ink);font-weight:700}
-.wf tr.cost td:last-child{color:var(--neg)}
-.wf tr.cash td{background:var(--amber-bg)}
+.wf tr.cost td:last-child{color:var(--neg)} .wf tr.cash td{background:var(--amber-bg)}
 .scroll{overflow-x:auto}
-.tl{display:grid;grid-template-columns:repeat(4,1fr);margin-top:.4rem;font-size:.78rem}
-.tl div{border-top:3px solid var(--ink);padding:.3rem .4rem 0 0}
-.tl div:nth-child(1){border-color:var(--ink-2)} .tl div:nth-child(4){border-color:var(--rule)}
-.tl b{display:block;font-family:var(--mono);font-size:.72rem;font-weight:500}
-.range{position:relative;height:30px;margin:.5rem 0 .2rem}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(7rem,1fr));gap:0;font-size:.85rem}
+.tl div{border-top:3px solid var(--ink);padding:.35rem .5rem 0 0}
+.tl div:nth-child(1){border-color:var(--navy-2)} .tl div:nth-child(4){border-color:var(--rule)}
+.tl b{display:block;font-family:var(--mono);font-size:.74rem;font-weight:500}
+.range{position:relative;height:30px;margin:.6rem 0 .2rem;max-width:34rem}
 .range .bar{position:absolute;top:11px;height:8px;background:var(--ink)}
 .range .mid{position:absolute;top:5px;width:2px;height:20px;background:var(--amber)}
 .range .zero{position:absolute;top:0;width:1px;height:30px;background:var(--neg)}
-.rl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.72rem;color:var(--ink-2)}
-footer{max-width:74rem;margin:0 auto 1.5rem;padding:0 .4rem;font-size:.78rem;color:var(--ink-2)}
+.rl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.72rem;color:var(--ink-2);max-width:34rem}
+.note{font-size:.84rem;color:var(--ink-2)}
+.mono{font-family:var(--mono);font-size:.8rem}
+pre{font-family:var(--mono);font-size:.78rem;background:#f4f2ec;padding:.7rem .8rem;overflow-x:auto;margin:.5rem 0 0}
+footer{max-width:68rem;margin:0 auto;padding:1rem 2rem 2rem;font-size:.8rem;color:var(--ink-2)}
 a{color:var(--ink);text-underline-offset:2px}
-@media(max-width:640px){.page{padding:1rem .9rem;margin:.4rem} h1{font-size:1.3rem}}
-@media print{@page{size:A4 portrait;margin:8mm} body{background:#fff;font-size:10.5px} .page{margin:0;padding:0;max-width:none} footer{display:none}}
+@media(max-width:600px){
+  body{font-size:14.5px} .page{padding:.6rem 1rem 1.5rem} footer{padding:1rem}
+  h1{font-size:1.65rem} .prob{font-size:.98rem} .hero{gap:.9rem} .next p{font-size:.96rem}
+}
+@media print{body{background:#fff}}
 </style>
 </head>
 <body>
 <main class="page">
-<header>
-  <div>
-    <h1>EDGE MAiA as the first stop for process questions: value hypothesis</h1>
-    <p class="by">Work sample by Jai Wadhwa. Built from METRO's public article on EDGE MAiA (May 2025). Not affiliated with METRO and made without access to any METRO data.</p>
+  <p class="label">WORK SAMPLE · SYNTHETIC ASSUMPTIONS <span>· not METRO data, no measured outcomes</span></p>
+
+  <div class="hero">
+    <div class="head">
+      <div class="kick">Value hypothesis · EDGE MAiA (METRO's in-house AI assistant) · synthetic numbers</div>
+      <h1>It could free time worth more than it costs. <em>That isn't cash.</em></h1>
+      <p class="prob">The idea: if planners ask MAiA first, they search less and interrupt experts less. The open question is whether that's worth its running cost.</p>
+    </div>
+
+    <figure class="fig">
+      <p class="chain"><b>660</b> <i>users →</i> <b>69,696</b> <i>answered questions/yr →</i> <b>15,333 h</b> <i>freed</i></p>
+      <svg viewBox="0 0 400 280" class="bridge" role="img" aria-label="Value bridge, synthetic base case: capacity value €613k, minus running costs €194k, equals net capacity value €419k (P10 €91k to P90 €609k). Cash saving €0k."><line x1="8" x2="392" y1="234.0" y2="234.0" class="base"/><rect x="28.2" y="44.0" width="55.7" height="190.0" class="cap"/><text x="56.0" y="36.0" class="v" text-anchor="middle">€613k</text><line x1="83.8" x2="124.2" y1="44.0" y2="44.0" class="link"/><rect x="124.2" y="44.0" width="55.7" height="60.2" class="cost"/><text x="152.0" y="36.0" class="v neg" text-anchor="middle">−€194k</text><line x1="179.8" x2="220.2" y1="104.2" y2="104.2" class="link"/><rect x="220.2" y="104.2" width="55.7" height="129.8" class="net"/><line x1="282.8" x2="282.8" y1="45.3" y2="205.9" class="whisk"/><line x1="278.8" x2="286.8" y1="45.3" y2="45.3" class="whisk"/><line x1="278.8" x2="286.8" y1="205.9" y2="205.9" class="whisk"/><text x="248.0" y="126.2" class="v inv" text-anchor="middle">€419k</text><text x="289.8" y="49.3" class="sub">P90</text><text x="289.8" y="209.9" class="sub">P10</text><line x1="296.0" x2="296.0" y1="14" y2="268" class="div"/><rect x="316.2" y="231.0" width="55.7" height="3" class="cash"/><text x="344.0" y="222.0" class="v cashv" text-anchor="middle">€0</text><text x="56.0" y="253.0" class="l" text-anchor="middle">Capacity</text><text x="56.0" y="269.0" class="l" text-anchor="middle">value</text><text x="152.0" y="253.0" class="l" text-anchor="middle">Running</text><text x="152.0" y="269.0" class="l" text-anchor="middle">costs</text><text x="248.0" y="253.0" class="l" text-anchor="middle">Net</text><text x="248.0" y="269.0" class="l" text-anchor="middle">capacity</text><text x="344.0" y="253.0" class="l" text-anchor="middle">Cash</text><text x="344.0" y="269.0" class="l" text-anchor="middle">saving</text><text x="152.0" y="22" class="tag" text-anchor="middle">time released, not money</text><text x="344.0" y="22" class="tag" text-anchor="middle">money</text></svg>
+      <p class="figcap">Year 1, synthetic base case. The amber whisker shows the P10–P90 range of net value.</p>
+    </figure>
+
+    <section class="next" aria-label="Proposed next step">
+      <h2>PROPOSED NEXT STEP</h2>
+      <p><b>Test before booking any value:</b> a randomised rollout across <span class="s">24</span> teams over 12 weeks, measuring expert interruptions per planner.</p>
+      <p><b>Cash stays €0</b> until finance confirms a budget line has changed.</p>
+    </section>
   </div>
-  <p class="notice"><b>Synthetic assumptions.</b> Every <span class="s">underlined figure</span> is an illustrative assumption made up for this sample. None of them is a METRO number or a measured result. The page sets out what would be measured and how, not what happened.</p>
-</header>
 
-<div class="cols c21">
-  <section>
-    <h2><span class="no">1</span>Hypothesis</h2>
-    <p class="hyp">If in-scope planners and quality, own-brand and pricing specialists take process questions to EDGE MAiA first, then <b>they spend less active time finding answers</b> and <b>experts get fewer how-to interruptions</b>. The reason is that answers come from the METRO knowledge base, in natural language and at any hour. The value is <b>capacity released</b>, and it becomes <b>cash</b> only when a budget line changes.</p>
-  </section>
-  <section>
-    <h2><span class="no">2</span>What's public, and what's in scope</h2>
-    <ul class="small" style="color:var(--ink)">
-      <li><b>From the article:</b> built in-house on Google Cloud's Gemini models, in use in 16 METRO countries, and aimed at supply chain planning, QA, own brands and pricing. Training and workshops drive acceptance.</li>
-      <li><b>Out of scope:</b> forecast-accuracy gains (the Parmigiano example), label checks and faster onboarding. Each needs its own hypothesis and test, so none of it is added here.</li>
-    </ul>
-  </section>
-</div>
+  <div class="more">
+    <h2>THE DETAIL</h2>
 
-<div class="cols">
-  <section>
-    <h2><span class="no">3</span>KPIs with exact numerators and denominators</h2>
-    <div class="scroll"><table class="kpi">
-      <thead><tr><th>KPI</th><th>Numerator</th><th>Denominator</th><th>Source</th><th>Role</th></tr></thead>
-      <tbody>
-        <tr><td>Expert how-to contacts per planner-week</td><td>Contacts to named experts tagged "how-to" (Teams/email/ticket tags, plus a 2-week expert log each period)</td><td>Eligible planner-weeks present (in-scope role with access, minus leave). All eligible people count, users or not.</td><td>Ticket tags, expert log, HR roster</td><td class=role>primary</td></tr>
-        <tr><td>Active minutes per resolved question</td><td>Timed minutes from first search to a usable answer. Waiting time isn't counted.</td><td>Questions in the diary sample, with the same question types before and after</td><td>2-week time diary, stratified by team</td><td class=role>primary</td></tr>
-        <tr><td>Resolution rate</td><td>Questions rated helpful with no expert contact or repeat question on the topic within 48 h</td><td>Distinct questions from in-scope users (prompts within 30 min merged into one)</td><td>Assistant logs, pseudonymised</td><td class=role>secondary</td></tr>
-        <tr><td>Adoption</td><td>Users with at least one question in the week</td><td>Eligible users that week, not all employees</td><td>Assistant logs + roster</td><td class=role>secondary</td></tr>
-        <tr><td>Answer accuracy</td><td>Answers an SME grades correct and properly sourced</td><td>Graded answers: a stratified random <span class="s">200</span> a month</td><td>SME grading sheet</td><td class=role>guardrail</td></tr>
-        <tr><td>Critical-error rate</td><td>Graded answers that would breach a legal, food-safety or pricing rule if acted on</td><td>Graded answers</td><td>SME grading sheet</td><td class=role>guardrail</td></tr>
-        <tr><td>Wrong-answer rework</td><td>Expert contacts caused by a wrong assistant answer</td><td>Resolved questions</td><td>Expert log tag</td><td class=role>guardrail</td></tr>
-      </tbody>
-    </table></div>
-  </section>
-</div>
+    <details>
+      <summary><span>Hypothesis and scope<small>what's public, what's excluded</small></span></summary>
+      <div class="in">
+        <p><b>If</b> in-scope planners and quality, own-brand and pricing specialists take process questions to EDGE MAiA first, <b>then</b> they spend less active time searching and experts get fewer how-to interruptions.</p>
+        <ul>
+          <li><b>From METRO's article:</b> built in-house on Gemini, in use in 16 METRO countries, and aimed at planning, QA, own brands and pricing. Training and workshops drive acceptance.</li>
+          <li><b>Not counted here:</b> forecast accuracy, label checks and onboarding speed. Each needs its own test.</li>
+        </ul>
+      </div>
+    </details>
 
-<div class="cols c2">
-  <section>
-    <h2><span class="no">4</span>Baseline and measurement period</h2>
-    <div class="tl">
-      <div><b>Weeks −8 to 0</b>Baseline: logs, a 2-week diary and a 2-week expert log in every team</div>
-      <div><b>Weeks 0 to 12</b>Wave 1 gets workshops and a launch push. Wave 2 is the comparison group.</div>
-      <div><b>Weeks 12 to 24</b>Wave 2 goes live. Check that wave 1 holds up (decay).</div>
-      <div><b>Excluded</b>Year-end peak and stock-take weeks. Both waves are measured in the same calendar weeks.</div>
-    </div>
-    <p class="small" style="margin-top:.5rem"><b>Baseline data needed:</b> a weekly roster of eligible roles (HR), expert-contact tags and logs, the time-diary sample, assistant usage logs (pseudonymised), leave calendars, and a log of concurrent changes such as other AI tools, re-orgs and system releases.</p>
-  </section>
-  <section>
-    <h2><span class="no">5</span>Comparison design</h2>
-    <p><b>Randomised stepped rollout by team.</b> <span class="s">24</span> country-and-function teams are split at random into two waves. Since the tool is already live in 16 countries, what gets randomised is the encouragement (the workshops, the launch push and the timing of access for new teams), not access for teams that already have it.</p>
-    <p><b>Analysis:</b> difference-in-differences on the primary KPI, by intention to treat. Effect per user = effect per team ÷ the difference in adoption between waves. The primary KPI, α = 0.05 and the analysis plan are written down before launch.</p>
-    <p><b>Power</b> (<span class="s">12</span> teams per arm, <span class="s">40</span> planners each, ICC <span class="s">0.05</span>, baseline <span class="s">1.4</span> contacts per planner-week): the smallest detectable drop is 27%. The hypothesis implies 33%, which gives 93% power. <b>If the real effect is half that, power falls to 41%</b> and the test would need 32 teams per arm.</p>
-  </section>
-</div>
+    <details>
+      <summary><span>KPIs<small>exact numerators and denominators</small></span></summary>
+      <div class="in scroll"><table class="kpi">
+        <thead><tr><th>KPI</th><th>Numerator</th><th>Denominator</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td>Expert how-to contacts per planner-week</td><td>Contacts to experts tagged "how-to" (tickets, Teams, 2-week expert log)</td><td>Eligible planner-weeks present, users or not</td><td class=role>primary</td></tr>
+          <tr><td>Active minutes per resolved question</td><td>Timed search minutes, excluding waiting</td><td>Questions in the time-diary sample</td><td class=role>primary</td></tr>
+          <tr><td>Resolution rate</td><td>Rated helpful, with no expert contact or repeat question within 48 h</td><td>Distinct questions (prompts within 30 min merged)</td><td class=role>secondary</td></tr>
+          <tr><td>Adoption</td><td>Users with at least one question that week</td><td>Eligible users that week</td><td class=role>secondary</td></tr>
+          <tr><td>Answer accuracy</td><td>Answers an SME grades correct and properly sourced</td><td>Graded answers (<span class="s">200</span> a month, stratified)</td><td class=role>guardrail</td></tr>
+          <tr><td>Critical-error rate</td><td>Answers that would breach a legal, food-safety or pricing rule</td><td>Graded answers</td><td class=role>guardrail</td></tr>
+          <tr><td>Wrong-answer rework</td><td>Expert contacts caused by a wrong answer</td><td>Resolved questions</td><td class=role>guardrail</td></tr>
+        </tbody>
+      </table></div>
+    </details>
 
-<div class="cols c21">
-  <section>
-    <h2><span class="no">6</span>From metric to euros, year 1 (base case)</h2>
-    <div class="scroll"><table class="wf">
-      <tbody>
-        <tr><td>Weekly active users</td><td class=calc><span class="s">1,200</span> eligible × <span class="s">55%</span></td><td class=num>660</td></tr>
-        <tr><td>Distinct questions per year</td><td class=calc>× <span class="s">4</span> a week × <span class="s">44</span> weeks</td><td class=num>116,160</td></tr>
-        <tr><td>Resolved questions</td><td class=calc>× <span class="s">60%</span> resolution rate</td><td class=num>69,696</td></tr>
-        <tr><td>Asker hours released</td><td class=calc>× <span class="s">9</span> active min ÷ 60</td><td class=num>10,454 h</td></tr>
-        <tr><td>Expert hours released</td><td class=calc>resolved × <span class="s">35%</span> × <span class="s">12</span> min ÷ 60</td><td class=num>4,879 h</td></tr>
-        <tr class=sum><td>Capacity released</td><td class=calc>≈ 9.6 FTE at <span class="s">1,600</span> h each</td><td class=num>15,333 h</td></tr>
-        <tr><td>Capacity value (not cash)</td><td class=calc>× <span class="s">€40</span> loaded cost per hour</td><td class=num>€613k</td></tr>
-        <tr class=cost><td>Incremental running costs</td><td class=calc>usage €3k + platform €60k + content owners €65k + SME grading €13k + training time €53k</td><td class=num>−€194k</td></tr>
-        <tr class=sum><td>Net capacity value, year 1</td><td class=calc>year 2 without training: €472k. Build cost is sunk and left out.</td><td class=num>€419k</td></tr>
-        <tr class=cash><td><b>Cash saving</b></td><td class=calc>€0k in the base case. €120k only if <span class="s">2</span> budgeted backfills at <span class="s">€60k</span> each are not hired, with finance sign-off.</td><td class=num>€0k</td></tr>
-      </tbody>
-    </table></div>
-    <p class="small">Break-even: 0.76 resolved questions per active user per week covers the running costs. The base case assumes 2.4.</p>
-  </section>
-  <section>
-    <h2><span class="no">7</span>Uncertainty</h2>
-    <p>Net year-1 capacity value over 20,000 simulated draws from the ranges in section 9:</p>
-    <div class="range" aria-hidden="true">
-      <span class="zero" title="€0" style="left:21.1%"></span>
-      <span class="bar" style="left:30.5%;width:53.7%"></span>
-      <span class="mid" style="left:52.3%"></span>
-    </div>
-    <div class="rl"><span>all-low −€204k</span><span>€762k · all-high €3,025k is off the scale</span></div>
-    <p class="small" style="margin-top:.1rem">Bar: P10 to P90. Amber tick: P50. Red line: €0.</p>
-    <p><b>P10 €91k · P50 €301k · P90 €609k</b>. The P50 sits below the base case because the downside ranges are wider.</p>
-    <p class="small">The simulation draws each driver independently, which understates the risk: 1.8% of draws come out negative. If the misses happen together (all benefits low, all costs high), the result is −€204k. That's why the test, not this model, decides the case.</p>
-    <p class="small" style="margin-top:.4rem"><b>Biggest swings</b> (one driver at a time):</p>
-    <ol class="small" style="color:var(--ink)"><li>Questions per active user per week: €38k to €724k</li><li>Active minutes saved per resolved question: €94k to €651k</li><li>Weekly active ÷ eligible users: €115k to €571k</li></ol>
-  </section>
-</div>
+    <details>
+      <summary><span>Trial design and power<small>baseline, comparison group, sample size</small></span></summary>
+      <div class="in">
+        <div class="scroll"><div class="tl">
+          <div><b>Weeks −8 to 0</b>Baseline: logs, time diary, expert log</div>
+          <div><b>Weeks 0 to 12</b>Wave 1 live. Wave 2 is the comparison group.</div>
+          <div><b>Weeks 12 to 24</b>Wave 2 live. Check wave 1 holds.</div>
+          <div><b>Excluded</b>Year-end and stock-take weeks</div>
+        </div></div>
+        <ul>
+          <li><span class="s">24</span> teams split at random into two waves. Because the tool is already live, what's randomised is the workshops, the launch push and the timing of access for new teams.</li>
+          <li>Difference-in-differences, by intention to treat. Effect per user = effect per team ÷ the adoption gap between waves.</li>
+          <li><b>Power:</b> the smallest detectable drop is 27%. The hypothesis implies 33%, which gives 93% power. At half that effect, power falls to 41%, and the test would need 32 teams per arm.</li>
+          <li class="note">Inputs: <span class="s">12</span> teams per arm, <span class="s">40</span> planners each, ICC <span class="s">0.05</span>, baseline <span class="s">1.4</span> contacts per planner-week, SD <span class="s">1.2</span>.</li>
+          <li class="note">Baseline data needed: an eligible-roles roster, expert contact tags, a time-diary sample, pseudonymised usage logs, leave calendars, and a log of other changes (other AI tools, re-orgs, releases).</li>
+        </ul>
+      </div>
+    </details>
 
-<div class="cols c3">
-  <section>
-    <h2><span class="no">8</span>Guardrails and decision rule</h2>
-    <ul>
-      <li><b>Scale</b> if the primary KPI drops significantly (p &lt; 0.05), answer accuracy is at least <span class="s">90%</span> and adoption is at least <span class="s">40%</span> by week 6.</li>
-      <li><b>Stop and fix</b> if critical errors go above <span class="s">0.5%</span>. Food-safety and legal answers always need human sign-off.</li>
-      <li><b>Counter-metrics:</b> wrong-answer rework must not rise, and expert hours shouldn't just move into reviewing answers.</li>
-      <li><b>Privacy:</b> no personal data in prompts, logs pseudonymised, and access follows existing roles.</li>
-    </ul>
-  </section>
-  <section>
-    <h2><span class="no">9</span>Assumptions (all synthetic)</h2>
-    <div class="scroll"><table>
-      <thead><tr><th>Driver</th><th class=num>Low</th><th class=num>Base</th><th class=num>High</th></tr></thead>
-      <tbody><tr><td>Weekly active ÷ eligible users</td><td class=num><span class="s">25%</span></td><td class=num><b><span class="s">55%</span></b></td><td class=num><span class="s">70%</span></td></tr><tr><td>Questions per active user per week</td><td class=num><span class="s">1.5</span></td><td class=num><b><span class="s">4</span></b></td><td class=num><span class="s">6</span></td></tr><tr><td>Resolution rate</td><td class=num><span class="s">45%</span></td><td class=num><b><span class="s">60%</span></b></td><td class=num><span class="s">75%</span></td></tr><tr><td>Active minutes saved per resolved question</td><td class=num><span class="s">2</span></td><td class=num><b><span class="s">9</span></b></td><td class=num><span class="s">14</span></td></tr><tr><td>Resolved questions that would have gone to an expert</td><td class=num><span class="s">20%</span></td><td class=num><b><span class="s">35%</span></b></td><td class=num><span class="s">50%</span></td></tr><tr><td>Expert minutes per how-to contact</td><td class=num><span class="s">8</span></td><td class=num><b><span class="s">12</span></b></td><td class=num><span class="s">20</span></td></tr><tr><td>Blended loaded cost, € per hour</td><td class=num><span class="s">€32</span></td><td class=num><b><span class="s">€40</span></b></td><td class=num><span class="s">€48</span></td></tr><tr><td>Model and retrieval cost per question</td><td class=num><span class="s">€0.01</span></td><td class=num><b><span class="s">€0.03</span></b></td><td class=num><span class="s">€0.06</span></td></tr><tr><td>Platform and operations, € per year</td><td class=num><span class="s">€40k</span></td><td class=num><b><span class="s">€60k</span></b></td><td class=num><span class="s">€90k</span></td></tr><tr><td>Knowledge-base content owners, FTE</td><td class=num><span class="s">0.5</span></td><td class=num><b><span class="s">1</span></b></td><td class=num><span class="s">1.5</span></td></tr></tbody>
-    </table></div>
-  </section>
-  <section>
-    <h2><span class="no">10</span>Rules against double counting</h2>
-    <ol>
-      <li>Asker time counts active search only, not time spent waiting for a reply.</li>
-      <li>Expert time is counted once per avoided contact, and only for resolved questions.</li>
-      <li>Onboarding speed is not added on top, because it overlaps with the same questions.</li>
-      <li>Forecast, availability and stock gains belong to the forecasting use case and its own test.</li>
-      <li>If another tool (for example Copilot) claims the same hours, they're split by test result, not added.</li>
-      <li>Hours are turned into euros once. They count as cash only when a budget line changes.</li>
-    </ol>
-  </section>
-</div>
+    <details>
+      <summary><span>From metric to euros<small>every step and formula</small></span></summary>
+      <div class="in scroll"><table class="wf">
+        <tbody>
+          <tr><td>Weekly active users</td><td class=calc><span class="s">1,200</span> eligible × <span class="s">55%</span></td><td class=num>660</td></tr>
+          <tr><td>Questions per year</td><td class=calc>× <span class="s">4</span>/week × <span class="s">44</span> weeks</td><td class=num>116,160</td></tr>
+          <tr><td>Resolved</td><td class=calc>× <span class="s">60%</span></td><td class=num>69,696</td></tr>
+          <tr><td>Asker hours</td><td class=calc>× <span class="s">9</span> min ÷ 60</td><td class=num>10,454 h</td></tr>
+          <tr><td>Expert hours</td><td class=calc>× <span class="s">35%</span> × <span class="s">12</span> min ÷ 60</td><td class=num>4,879 h</td></tr>
+          <tr class=sum><td>Capacity released</td><td class=calc>≈ 9.6 FTE at <span class="s">1,600</span> h</td><td class=num>15,333 h</td></tr>
+          <tr><td>Capacity value (not cash)</td><td class=calc>× <span class="s">€40</span>/h</td><td class=num>€613k</td></tr>
+          <tr class=cost><td>Running costs</td><td class=calc>usage €3k + platform €60k + content €65k + grading €13k + training €53k</td><td class=num>−€194k</td></tr>
+          <tr class=sum><td>Net capacity value, year 1</td><td class=calc>year 2 (no training): €472k. Build cost is sunk.</td><td class=num>€419k</td></tr>
+          <tr class=cash><td><b>Cash saving</b></td><td class=calc>€0k in the base case. €120k only if <span class="s">2</span> budgeted backfills (<span class="s">€60k</span> each) are not hired.</td><td class=num>€0k</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Break-even is 0.76 resolved questions per active user per week. The base case assumes 2.4.</p></div>
+    </details>
+
+    <details>
+      <summary><span>Uncertainty<small>20,000 simulated draws, stress case</small></span></summary>
+      <div class="in">
+        <div class="range" aria-hidden="true">
+          <span class="zero" style="left:21.1%"></span>
+          <span class="bar" style="left:30.5%;width:53.7%"></span>
+          <span class="mid" style="left:52.3%"></span>
+        </div>
+        <div class="rl"><span>all-low −€204k</span><span>€762k →</span></div>
+        <p><b>P10 €91k · P50 €301k · P90 €609k</b> net year-1 capacity value. The red line marks €0.</p>
+        <p class="note">Independent draws give 1.8% below zero, which understates the risk. If every miss happens together, the result is −€204k. The all-high case is €3,025k. The P50 sits below the base case because the downside ranges are wider.</p>
+        <p class="note">Biggest swings, one driver at a time:</p>
+        <ol class="note"><li>Questions per active user per week: €38k to €724k</li><li>Active minutes saved per resolved question: €94k to €651k</li><li>Weekly active ÷ eligible users: €115k to €571k</li></ol>
+      </div>
+    </details>
+
+    <details>
+      <summary><span>Guardrails and an example decision rule<small>illustrative thresholds</small></span></summary>
+      <div class="in">
+        <p class="note">These thresholds are synthetic examples to show the shape of a rule. They are not METRO policy or approved targets.</p>
+        <ul>
+          <li><b>Scale</b> if the primary KPI drops significantly (p &lt; 0.05), accuracy is at least <span class="s">90%</span> and adoption is at least <span class="s">40%</span> by week 6.</li>
+          <li><b>Pause and fix</b> if the critical-error rate goes above <span class="s">0.5%</span>. Food-safety and legal answers always need human sign-off.</li>
+          <li><b>Counter-metrics:</b> wrong-answer rework must not rise, and expert hours shouldn't just move into reviewing answers.</li>
+          <li><b>Privacy:</b> no personal data in prompts, and logs are pseudonymised.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary><span>Assumptions<small>all synthetic, low / base / high</small></span></summary>
+      <div class="in scroll"><table>
+        <thead><tr><th>Driver</th><th class=num>Low</th><th class=num>Base</th><th class=num>High</th></tr></thead>
+        <tbody><tr><td>Weekly active ÷ eligible users</td><td class=num><span class="s">25%</span></td><td class=num><b><span class="s">55%</span></b></td><td class=num><span class="s">70%</span></td></tr><tr><td>Questions per active user per week</td><td class=num><span class="s">1.5</span></td><td class=num><b><span class="s">4</span></b></td><td class=num><span class="s">6</span></td></tr><tr><td>Resolution rate</td><td class=num><span class="s">45%</span></td><td class=num><b><span class="s">60%</span></b></td><td class=num><span class="s">75%</span></td></tr><tr><td>Active minutes saved per resolved question</td><td class=num><span class="s">2</span></td><td class=num><b><span class="s">9</span></b></td><td class=num><span class="s">14</span></td></tr><tr><td>Resolved questions that would have gone to an expert</td><td class=num><span class="s">20%</span></td><td class=num><b><span class="s">35%</span></b></td><td class=num><span class="s">50%</span></td></tr><tr><td>Expert minutes per how-to contact</td><td class=num><span class="s">8</span></td><td class=num><b><span class="s">12</span></b></td><td class=num><span class="s">20</span></td></tr><tr><td>Blended loaded cost, € per hour</td><td class=num><span class="s">€32</span></td><td class=num><b><span class="s">€40</span></b></td><td class=num><span class="s">€48</span></td></tr><tr><td>Model and retrieval cost per question</td><td class=num><span class="s">€0.01</span></td><td class=num><b><span class="s">€0.03</span></b></td><td class=num><span class="s">€0.06</span></td></tr><tr><td>Platform and operations, € per year</td><td class=num><span class="s">€40k</span></td><td class=num><b><span class="s">€60k</span></b></td><td class=num><span class="s">€90k</span></td></tr><tr><td>Knowledge-base content owners, FTE</td><td class=num><span class="s">0.5</span></td><td class=num><b><span class="s">1</span></b></td><td class=num><span class="s">1.5</span></td></tr></tbody>
+      </table>
+      <p class="note">Every <span class="s">underlined figure</span> on this page is an illustrative assumption. <b>Synthetic assumptions.</b> None of them is METRO data or a measured result.</p></div>
+    </details>
+
+    <details>
+      <summary><span>Rules against double counting<small>6 rules</small></span></summary>
+      <div class="in"><ol>
+        <li>Asker time counts active search only, not waiting.</li>
+        <li>Expert time is counted once per avoided contact, and only for resolved questions.</li>
+        <li>Onboarding speed is not added, because it overlaps with the same questions.</li>
+        <li>Forecast and stock gains belong to the forecasting use case.</li>
+        <li>Hours claimed by another tool (for example Copilot) are split by test result.</li>
+        <li>Hours become euros once, and count as cash only when a budget changes.</li>
+      </ol></div>
+    </details>
+
+    <details>
+      <summary><span>Sources and how to reproduce<small>model, checks, article</small></span></summary>
+      <div class="in">
+        <p>Source: METRO Stories, "EDGE MAiA: AI made by METRO", May 2025, <a href="https://stories.metroag.de/en/metrocareers/edge-maia-ai-made-by-metro">stories.metroag.de</a>. Not affiliated with METRO, and made without access to any METRO data.</p>
+<pre>python3 scripts/model.py    # base case, 20,000 draws (seed 7), power
+python3 scripts/build.py    # renders this page
+python3 scripts/verify.py   # recomputes every figure independently</pre>
+        <p class="note">Code: <a href="https://github.com/jaiw1/maia-value-hypothesis">github.com/jaiw1/maia-value-hypothesis</a></p>
+      </div>
+    </details>
+  </div>
 </main>
 <footer>
-  <p>Source: METRO Stories, "EDGE MAiA: AI made by METRO", May 2025, <a href="https://stories.metroag.de/en/metrocareers/edge-maia-ai-made-by-metro">stories.metroag.de</a>. Model, simulation and power calculation: <a href="https://github.com/jaiw1/maia-value-hypothesis">github.com/jaiw1/maia-value-hypothesis</a> (<span class="s">seed 7</span>). A separate script recomputes every figure on this page.</p>
-  <p>Jai Wadhwa · <a href="mailto:jai.w8a@gmail.com">jai.w8a@gmail.com</a></p>
+  <p>Work sample by Jai Wadhwa · <a href="mailto:jai.w8a@gmail.com">jai.w8a@gmail.com</a>. All figures are synthetic assumptions. No METRO data was used and no outcomes were measured.</p>
 </footer>
 </body>
 </html>
