@@ -1,0 +1,184 @@
+{
+ "drivers": {
+  "adoption_wau_share": [
+   0.25,
+   0.55,
+   0.7
+  ],
+  "questions_per_active_week": [
+   1.5,
+   4.0,
+   6.0
+  ],
+  "resolution_rate": [
+   0.45,
+   0.6,
+   0.75
+  ],
+  "asker_min_saved": [
+   2.0,
+   9.0,
+   14.0
+  ],
+  "expert_share": [
+   0.2,
+   0.35,
+   0.5
+  ],
+  "expert_min_per_contact": [
+   8.0,
+   12.0,
+   20.0
+  ],
+  "loaded_cost_eur_h": [
+   32.0,
+   40.0,
+   48.0
+  ],
+  "usage_cost_eur_per_q": [
+   0.01,
+   0.03,
+   0.06
+  ],
+  "platform_eur": [
+   40000,
+   60000,
+   90000
+  ],
+  "kb_upkeep_fte": [
+   0.5,
+   1.0,
+   1.5
+  ]
+ },
+ "fixed": {
+  "eligible_users": 1200,
+  "working_weeks": 44,
+  "kb_fte_cost_eur": 65000,
+  "grading_answers_per_month": 200,
+  "grading_min_per_answer": 6,
+  "sme_cost_eur_h": 55.0,
+  "training_hours_per_new_active_user": 2.0,
+  "cash_backfills_avoided": 2,
+  "backfill_cost_eur": 60000
+ },
+ "base": {
+  "active_users": 660.0,
+  "questions": 116160.0,
+  "resolved": 69696.0,
+  "asker_hours": 10454.4,
+  "expert_contacts_avoided": 24393.6,
+  "expert_hours": 4878.719999999999,
+  "capacity_hours": 15333.119999999999,
+  "capacity_fte": 9.5832,
+  "capacity_value_eur": 613324.7999999999,
+  "costs": {
+   "usage": 3484.7999999999997,
+   "platform": 60000,
+   "kb_upkeep": 65000.0,
+   "quality_grading": 13200.0,
+   "training_y1": 52800.0
+  },
+  "running_cost_eur": 194484.8,
+  "net_capacity_value_eur": 418839.99999999994,
+  "net_y2_eur": 471639.99999999994,
+  "cash_base_eur": 0.0,
+  "cash_conditional_eur": 120000,
+  "breakeven_resolved_per_active_week": 0.761038066616579
+ },
+ "sim": {
+  "n": 20000,
+  "seed": 7,
+  "net_p10": 90572.16655526741,
+  "net_p50": 300634.03863784374,
+  "net_p90": 609226.721288362,
+  "hours_p10": 7024.804944202127,
+  "hours_p50": 12392.54068629292,
+  "hours_p90": 20090.303092623435,
+  "prob_net_negative": 0.01755
+ },
+ "tornado": [
+  {
+   "driver": "questions_per_active_week",
+   "low": 37690.0,
+   "high": 723760.0,
+   "swing": 686070.0
+  },
+  {
+   "driver": "asker_min_saved",
+   "low": 93592.0,
+   "high": 651160.0,
+   "swing": 557568.0
+  },
+  {
+   "driver": "adoption_wau_share",
+   "low": 115000.0,
+   "high": 570760.0,
+   "swing": 455760.0
+  },
+  {
+   "driver": "resolution_rate",
+   "low": 265508.8,
+   "high": 572171.2,
+   "swing": 306662.39999999997
+  },
+  {
+   "driver": "loaded_cost_eur_h",
+   "low": 306735.04,
+   "high": 530944.96,
+   "swing": 224209.91999999998
+  },
+  {
+   "driver": "expert_min_per_contact",
+   "low": 353790.39999999997,
+   "high": 548939.2,
+   "swing": 195148.8
+  },
+  {
+   "driver": "expert_share",
+   "low": 335204.8,
+   "high": 502475.2,
+   "swing": 167270.40000000002
+  },
+  {
+   "driver": "kb_upkeep_fte",
+   "low": 386339.99999999994,
+   "high": 451339.99999999994,
+   "swing": 65000.0
+  },
+  {
+   "driver": "platform_eur",
+   "low": 388839.99999999994,
+   "high": 438839.99999999994,
+   "swing": 50000.0
+  },
+  {
+   "driver": "usage_cost_eur_per_q",
+   "low": 415355.19999999995,
+   "high": 421163.19999999995,
+   "swing": 5808.0
+  }
+ ],
+ "power": {
+  "clusters_per_arm": 12,
+  "planners_per_cluster": 40,
+  "icc": 0.05,
+  "baseline_contacts_per_planner_week": 1.4,
+  "sd": 1.2,
+  "alpha": 0.05,
+  "power": 0.8,
+  "design_effect": 2.95,
+  "se": 0.13304134695650072,
+  "mde_abs": 0.3727266710311711,
+  "mde_pct": 0.2662333364508365,
+  "expected_abs": 0.46199999999999997,
+  "expected_pct": 0.33,
+  "achieved_power": 0.9348145205376638,
+  "power_at_half_effect": 0.4115102905846419,
+  "clusters_needed_half_effect": 32
+ },
+ "stress": {
+  "all_low": -203980.8,
+  "all_high": 3024786.4
+ }
+}
